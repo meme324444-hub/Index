@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Administration - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../linux.html" class="back-btn">← Back to Linux Tutorials</a>
+      <h1>System Administration</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty intermediate">Intermediate</span>
+            <span class="time">2 hours</span>
+          </div>
+          <p class="tutorial-description">User management, permissions, and system monitoring</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. User Management</h2>
+            <p>Create, modify, and delete user accounts:</p>
+            <ul>
+              <li><strong>adduser [username]</strong> - Create a new user (Debian/Ubuntu)</li>
+              <li><strong>useradd [username]</strong> - Create a new user (other distributions)</li>
+              <li><strong>passwd [username]</strong> - Set or change user password</li>
+              <li><strong>usermod [options] [username]</strong> - Modify user properties</li>
+              <li><strong>userdel [username]</strong> - Delete a user account</li>
+              <li><strong>groups [username]</strong> - Show groups a user belongs to</li>
+            </ul>
+            <p>To add a user to a group: <code>usermod -aG groupname username</code></p>
+          </div>
+
+          <div class="step">
+            <h2>2. Group Management</h2>
+            <p>Manage user groups for permissions:</p>
+            <ul>
+              <li><strong>groupadd [groupname]</strong> - Create a new group</li>
+              <li><strong>groupdel [groupname]</strong> - Delete a group</li>
+              <li><strong>groupmod [options] [groupname]</strong> - Modify group properties</li>
+              <li><strong>getent group</strong> - List all groups</li>
+            </ul>
+            <p>Common groups: sudo (administrative privileges), docker (Docker access), www-data (web server)</p>
+          </div>
+
+          <div class="step">
+            <h2>3. File Permissions</h2>
+            <p>Control access to files and directories:</p>
+            <ul>
+              <li><strong>chmod [permissions] [file]</strong> - Change file permissions</li>
+              <li><strong>chown [user:group] [file]</strong> - Change file ownership</li>
+              <li><strong>chgrp [group] [file]</strong> - Change group ownership</li>
+            </ul>
+            <p>Permission formats:</p>
+            <ul>
+              <li>Numeric: 755 (rwxr-xr-x), 644 (rw-r--r--)</li>
+              <li>Symbolic: u+rwx,g+rx,o+rx</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>4. System Monitoring</h2>
+            <p>Monitor system resources and performance:</p>
+            <ul>
+              <li><strong>top</strong> - Display running processes and system usage</li>
+              <li><strong>htop</strong> - Enhanced version of top (may need installation)</li>
+              <li><strong>ps aux</strong> - List all running processes</li>
+              <li><strong>df -h</strong> - Show disk space usage</li>
+              <li><strong>free -h</strong> - Show memory usage</li>
+              <li><strong>uptime</strong> - Show system uptime and load average</li>
+              <li><strong>iostat</strong> - Show CPU and I/O statistics</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>5. Log Management</h2>
+            <p>View and manage system logs:</p>
+            <ul>
+              <li><strong>journalctl</strong> - View systemd logs</li>
+              <li><strong>journalctl -u [service]</strong> - View logs for specific service</li>
+              <li><strong>/var/log/</strong> - Directory containing various system logs</li>
+              <li><strong>tail -f /var/log/syslog</strong> - Follow system log in real-time</li>
+              <li><strong>dmesg</strong> - View kernel ring buffer messages</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>6. Service Management</h2>
+            <p>Control system services:</p>
+            <ul>
+              <li><strong>systemctl start [service]</strong> - Start a service</li>
+              <li><strong>systemctl stop [service]</strong> - Stop a service</li>
+              <li><strong>systemctl restart [service]</strong> - Restart a service</li>
+              <li><strong>systemctl status [service]</strong> - Check service status</li>
+              <li><strong>systemctl enable [service]</strong> - Enable service to start at boot</li>
+              <li><strong>systemctl disable [service]</strong> - Disable service from starting at boot</li>
+              <li><strong>systemctl list-units --type=service</strong> - List all services</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="terminal-basics.html" class="nav-btn">← Previous Tutorial: Terminal Basics</a>
+          <a href="shell-scripting.html" class="nav-btn next">Next Tutorial: Shell Scripting →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Optimization Tips - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../windows.html" class="back-btn">← Back to Windows Tutorials</a>
+      <h1>System Optimization Tips</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty intermediate">Intermediate</span>
+            <span class="time">45 minutes</span>
+          </div>
+          <p class="tutorial-description">Improve your Windows performance with these tips</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. Disable Unnecessary Startup Programs</h2>
+            <p>Many programs automatically start when you boot your computer, slowing down the startup process:</p>
+            <ol>
+              <li>Press Ctrl + Shift + Esc to open Task Manager</li>
+              <li>Click on the "Startup" tab</li>
+              <li>Right-click on programs you don't need at startup</li>
+              <li>Select "Disable" to prevent them from launching automatically</li>
+            </ol>
+            <p>Common programs to disable include: Skype, Dropbox, Adobe Reader updates, iTunes Helper</p>
+          </div>
+
+          <div class="step">
+            <h2>2. Clean Up Disk Space</h2>
+            <p>Free up disk space by removing unnecessary files:</p>
+            <ol>
+              <li>Right-click on your main drive (usually C:) and select "Properties"</li>
+              <li>Click on "Disk Cleanup"</li>
+              <li>Select categories to clean (Temporary files, Recycle Bin, etc.)</li>
+              <li>For more options, click "Clean up system files" and select additional categories</li>
+            </ol>
+            <p>You can also use third-party tools like CCleaner for more thorough cleaning.</p>
+          </div>
+
+          <div class="step">
+            <h2>3. Adjust Visual Effects</h2>
+            <p>Windows visual effects can slow down older systems:</p>
+            <ol>
+              <li>Right-click "This PC" and select "Properties"</li>
+              <li>Click "Advanced system settings"</li>
+              <li>Under the "Advanced" tab, click "Settings" in the Performance section</li>
+              <li>Choose "Adjust for best performance" or manually select which effects to enable</li>
+            </ol>
+            <p>Disabling animations, transparency, and shadows can improve performance.</p>
+          </div>
+
+          <div class="step">
+            <h2>4. Manage Virtual Memory</h2>
+            <p>Optimize your virtual memory (page file) settings:</p>
+            <ol>
+              <li>Open System Properties (as described above)</li>
+              <li>Click "Settings" in the Performance section</li>
+              <li>Go to the "Advanced" tab and click "Change" under Virtual memory</li>
+              <li>Uncheck "Automatically manage paging file size for all drives"</li>
+              <li>Select "Custom size" and set Initial size to 1.5x your RAM and Maximum size to 3x your RAM</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>5. Update Drivers</h2>
+            <p>Outdated drivers can cause performance issues:</p>
+            <ol>
+              <li>Press Windows key + X and select "Device Manager"</li>
+              <li>Look for devices with yellow warning icons</li>
+              <li>Right-click on devices and select "Update driver"</li>
+              <li>Choose "Search automatically for drivers"</li>
+            </ol>
+            <p>For graphics cards, visit the manufacturer's website (NVIDIA, AMD, Intel) for the latest drivers.</p>
+          </div>
+
+          <div class="step">
+            <h2>6. Defragment Your Hard Drive</h2>
+            <p>If you're using a traditional hard drive (not SSD):</p>
+            <ol>
+              <li>Press Windows key + S and search for "Defragment and Optimize Drives"</li>
+              <li>Select your drive and click "Optimize"</li>
+              <li>For HDDs, this will defragment the drive</li>
+              <li>For SSDs, this will perform optimization (trimming)</li>
+            </ol>
+            <p>Note: Don't defragment SSDs as it can reduce their lifespan.</p>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="windows-installation-guide.html" class="nav-btn">← Previous Tutorial: Windows Installation Guide</a>
+          <a href="windows-security-configuration.html" class="nav-btn next">Next Tutorial: Windows Security Configuration →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

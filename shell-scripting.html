@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shell Scripting - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../linux.html" class="back-btn">← Back to Linux Tutorials</a>
+      <h1>Shell Scripting</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty intermediate">Intermediate</span>
+            <span class="time">1.5 hours</span>
+          </div>
+          <p class="tutorial-description">Automate tasks with Bash scripts</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. Creating Your First Script</h2>
+            <p>Write and execute basic shell scripts:</p>
+            <ol>
+              <li>Create a new file with a .sh extension: <code>nano myscript.sh</code></li>
+              <li>Add the shebang line at the top: <code>#!/bin/bash</code></li>
+              <li>Write your commands below the shebang</li>
+              <li>Save and exit the editor</li>
+              <li>Make the script executable: <code>chmod +x myscript.sh</code></li>
+              <li>Run the script: <code>./myscript.sh</code></li>
+            </ol>
+            <p>Example script:</p>
+            <pre>
+#!/bin/bash
+echo "Hello, World!"
+date
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>2. Variables and User Input</h2>
+            <p>Store and manipulate data in scripts:</p>
+            <ul>
+              <li><strong>Variable assignment</strong>: <code>name="John"</code></li>
+              <li><strong>Using variables</strong>: <code>echo "Hello, $name"</code></li>
+              <li><strong>Reading user input</strong>: <code>read -p "Enter your name: " name</code></li>
+              <li><strong>Command substitution</strong>: <code>current_date=$(date)</code></li>
+              <li><strong>Environment variables</strong>: <code>echo $HOME</code>, <code>echo $USER</code></li>
+            </ul>
+            <p>Example with user input:</p>
+            <pre>
+#!/bin/bash
+read -p "Enter your name: " name
+echo "Hello, $name! Today is $(date)"
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>3. Conditional Statements</h2>
+            <p>Make decisions in your scripts:</p>
+            <ul>
+              <li><strong>If statements</strong>:
+                <pre>
+if [ condition ]; then
+    commands
+fi
+                </pre>
+              </li>
+              <li><strong>If-else statements</strong>:
+                <pre>
+if [ condition ]; then
+    commands
+else
+    commands
+fi
+                </pre>
+              </li>
+              <li><strong>Elif statements</strong>:
+                <pre>
+if [ condition1 ]; then
+    commands
+elif [ condition2 ]; then
+    commands
+else
+    commands
+fi
+                </pre>
+              </li>
+            </ul>
+            <p>Common test conditions:</p>
+            <ul>
+              <li><code>[ $num -eq 10 ]</code> - Equal to</li>
+              <li><code>[ $num -ne 10 ]</code> - Not equal to</li>
+              <li><code>[ $num -lt 10 ]</code> - Less than</li>
+              <li><code>[ $num -gt 10 ]</code> - Greater than</li>
+              <li><code>[ -f filename ]</code> - File exists</li>
+              <li><code>[ -d directory ]</code> - Directory exists</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>4. Loops</h2>
+            <p>Repeat actions in your scripts:</p>
+            <ul>
+              <li><strong>For loops</strong>:
+                <pre>
+for i in {1..5}; do
+    echo "Number: $i"
+done
+                </pre>
+              </li>
+              <li><strong>While loops</strong>:
+                <pre>
+counter=1
+while [ $counter -le 5 ]; do
+    echo "Counter: $counter"
+    ((counter++))
+done
+                </pre>
+              </li>
+              <li><strong>Until loops</strong>:
+                <pre>
+counter=1
+until [ $counter -gt 5 ]; do
+    echo "Counter: $counter"
+    ((counter++))
+done
+                </pre>
+              </li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>5. Functions</h2>
+            <p>Organize code into reusable blocks:</p>
+            <pre>
+#!/bin/bash
+
+# Define a function
+greet() {
+    echo "Hello, $1!"
+}
+
+# Call the function
+greet "World"
+greet "John"
+            </pre>
+            <p>Functions can also return values:</p>
+            <pre>
+add() {
+    echo $(($1 + $2))
+}
+
+result=$(add 5 3)
+echo "5 + 3 = $result"
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>6. Practical Script Examples</h2>
+            <p>Useful scripts for system administration:</p>
+            <p><strong>Backup script</strong>:</p>
+            <pre>
+#!/bin/bash
+# Simple backup script
+SOURCE_DIR="/home/user/Documents"
+BACKUP_DIR="/backup"
+DATE=$(date +%Y%m%d)
+
+tar -czf "$BACKUP_DIR/backup-$DATE.tar.gz" "$SOURCE_DIR"
+echo "Backup completed: backup-$DATE.tar.gz"
+            </pre>
+            <p><strong>System monitor script</strong>:</p>
+            <pre>
+#!/bin/bash
+# System monitoring script
+echo "=== System Information ==="
+echo "Hostname: $(hostname)"
+echo "Uptime: $(uptime)"
+echo "Disk usage: $(df -h / | tail -1 | awk '{print $5}')"
+echo "Memory usage: $(free | grep Mem | awk '{printf("%.2f%%"), $3/$2 * 100.0}')"
+            </pre>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="system-administration.html" class="nav-btn">← Previous Tutorial: System Administration</a>
+          <a href="network-configuration.html" class="nav-btn next">Next Tutorial: Network Configuration →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Installation Guide - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../linux.html" class="back-btn">← Back to Linux Tutorials</a>
+      <h1>Linux Installation Guide</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty beginner">Beginner</span>
+            <span class="time">2 hours</span>
+          </div>
+          <p class="tutorial-description">Step-by-step guide to installing Ubuntu/Debian</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>Step 1: Choose Your Linux Distribution</h2>
+            <p>There are many Linux distributions available. For beginners, we recommend:</p>
+            <ul>
+              <li><strong>Ubuntu</strong> - User-friendly with excellent community support</li>
+              <li><strong>Linux Mint</strong> - Based on Ubuntu with a more traditional desktop</li>
+              <li><strong>Debian</strong> - Stable and reliable, but with older software versions</li>
+            </ul>
+            <p>For this guide, we'll focus on Ubuntu, but the process is similar for other Debian-based distributions.</p>
+          </div>
+
+          <div class="step">
+            <h2>Step 2: Download the Installation Media</h2>
+            <p>Get the official installation ISO file:</p>
+            <ol>
+              <li>Visit the official Ubuntu website (ubuntu.com)</li>
+              <li>Click "Download" and select the latest LTS (Long Term Support) version</li>
+              <li>Download the ISO file (typically 2-3GB)</li>
+              <li>Verify the download using the provided checksums for security</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>Step 3: Create Bootable Installation Media</h2>
+            <p>Create a bootable USB drive or DVD:</p>
+            <h3>For Windows:</h3>
+            <ul>
+              <li>Download Rufus (rufus.ie)</li>
+              <li>Insert a USB drive (8GB or larger)</li>
+              <li>Open Rufus and select your USB drive</li>
+              <li>Click "SELECT" and choose your downloaded ISO file</li>
+              <li>Click "START" and wait for the process to complete</li>
+            </ul>
+            <h3>For Linux:</h3>
+            <ul>
+              <li>Insert a USB drive</li>
+              <li>Open the terminal</li>
+              <li>Use the "dd" command: <code>sudo dd if=ubuntu.iso of=/dev/sdX bs=4M status=progress</code></li>
+              <li>Replace "ubuntu.iso" with your ISO file path and "/dev/sdX" with your USB drive</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>Step 4: Prepare for Installation</h2>
+            <p>Before starting the installation:</p>
+            <ol>
+              <li>Backup important data from your computer</li>
+              <li>Ensure your computer is connected to the internet</li>
+              <li>Insert the bootable USB drive</li>
+              <li>Restart your computer and enter BIOS/UEFI settings (usually by pressing F2, F12, DEL, or ESC)</li>
+              <li>Set the USB drive as the first boot device</li>
+              <li>Save settings and exit BIOS</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>Step 5: Begin Installation</h2>
+            <p>Start the Ubuntu installation process:</p>
+            <ol>
+              <li>Boot from the USB drive</li>
+              <li>Select "Install Ubuntu" (or try it first if you prefer)</li>
+              <li>Choose your language and keyboard layout</li>
+              <li>Select "Normal installation" and check "Install third-party software"</li>
+              <li>Choose installation type:
+                <ul>
+                  <li><strong>Erase disk and install Ubuntu</strong> - For new users, completely replaces existing OS</li>
+                  <li><strong>Install Ubuntu alongside [existing OS]</strong> - Dual-boot setup</li>
+                  <li><strong>Something else</strong> - Manual partitioning for advanced users</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>Step 6: Complete Installation</h2>
+            <p>Finish the installation process:</p>
+            <ol>
+              <li>Select your timezone from the map</li>
+              <li>Enter your personal information (name, computer name, username, password)</li>
+              <li>Wait for the installation to complete (30-60 minutes)</li>
+              <li>Remove the USB drive when prompted</li>
+              <li>Restart your computer</li>
+              <li>Login with your new account</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="../linux.html" class="nav-btn">← Back to Linux Tutorials</a>
+          <a href="terminal-basics.html" class="nav-btn next">Next Tutorial: Terminal Basics →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

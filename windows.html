@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Tutorials - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="back-btn">← Back to Home</a>
+      <h1>Windows Tutorials</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access these tutorials.</p>
+      <a href="login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialsContent" style="display: none;">
+      <div class="tutorials-grid">
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Windows Installation Guide</h3>
+          <p class="tutorial-description">Step-by-step guide to installing Windows 10/11</p>
+          <div class="tutorial-meta">
+            <span class="difficulty beginner">Beginner</span>
+            <span class="time">2 hours</span>
+          </div>
+          <a href="tutorials/windows-installation-guide.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">System Optimization Tips</h3>
+          <p class="tutorial-description">Improve your Windows performance with these tips</p>
+          <div class="tutorial-meta">
+            <span class="difficulty intermediate">Intermediate</span>
+            <span class="time">45 minutes</span>
+          </div>
+          <a href="tutorials/system-optimization-tips.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Windows Security Configuration</h3>
+          <p class="tutorial-description">Secure your Windows system against threats</p>
+          <div class="tutorial-meta">
+            <span class="difficulty advanced">Advanced</span>
+            <span class="time">1.5 hours</span>
+          </div>
+          <a href="tutorials/windows-security-configuration.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">PowerShell Basics</h3>
+          <p class="tutorial-description">Introduction to PowerShell scripting</p>
+          <div class="tutorial-meta">
+            <span class="difficulty beginner">Beginner</span>
+            <span class="time">1 hour</span>
+          </div>
+          <a href="tutorials/powershell-basics.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Windows Networking Setup</h3>
+          <p class="tutorial-description">Configure network settings and troubleshoot issues</p>
+          <div class="tutorial-meta">
+            <span class="difficulty intermediate">Intermediate</span>
+            <span class="time">1 hour</span>
+          </div>
+          <a href="tutorials/windows-networking-setup.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Registry Editing Guide</h3>
+          <p class="tutorial-description">Safely modify the Windows registry</p>
+          <div class="tutorial-meta">
+            <span class="difficulty advanced">Advanced</span>
+            <span class="time">2 hours</span>
+          </div>
+          <a href="tutorials/registry-editing-guide.html" class="start-btn">Start Tutorial</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialsContent = document.getElementById('tutorialsContent');
+      
+      if (user) {
+        // User is logged in, show tutorials
+        authMessage.style.display = 'none';
+        tutorialsContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialsContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

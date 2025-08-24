@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="auth-nav" id="authNav">
+        <!-- Auth buttons will be inserted here by JavaScript -->
+      </div>
+      <h1>Pro Tutorials Hub</h1>
+    </div>
+  </header>
+
+  <main class="container homepage">
+    <p class="intro-text" id="introText">Access our comprehensive collection of Windows and Linux tutorials.</p>
+
+    <div class="choices">
+      <a href="#" class="choice-btn" id="windowsBtn">Windows Tutorials</a>
+      <a href="#" class="choice-btn" id="linuxBtn">Linux Tutorials</a>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    function checkAuth() {
+      const user = localStorage.getItem('tutorialUser');
+      const authNav = document.getElementById('authNav');
+      const introText = document.getElementById('introText');
+      const windowsBtn = document.getElementById('windowsBtn');
+      const linuxBtn = document.getElementById('linuxBtn');
+      
+      if (user) {
+        // User is logged in
+        const userData = JSON.parse(user);
+        authNav.innerHTML = `
+          <span class="welcome-text">Welcome, ${userData.username}!</span>
+          <a href="#" class="auth-btn" id="logoutBtn">Logout</a>
+        `;
+        
+        // Enable tutorial buttons
+        windowsBtn.href = 'windows.html';
+        linuxBtn.href = 'linux.html';
+        
+        // Add logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('tutorialUser');
+          checkAuth();
+        });
+      } else {
+        // User is not logged in
+        authNav.innerHTML = `
+          <a href="login.html" class="auth-btn">Login</a>
+          <a href="register.html" class="auth-btn">Register</a>
+        `;
+        
+        // Disable tutorial buttons and redirect to login
+        windowsBtn.href = 'login.html';
+        linuxBtn.href = 'login.html';
+      }
+    }
+    
+    // Run checkAuth when page loads
+    document.addEventListener('DOMContentLoaded', checkAuth);
+  </script>
+</body>
+</html>

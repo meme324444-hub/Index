@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Security Configuration - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../windows.html" class="back-btn">← Back to Windows Tutorials</a>
+      <h1>Windows Security Configuration</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty advanced">Advanced</span>
+            <span class="time">1.5 hours</span>
+          </div>
+          <p class="tutorial-description">Secure your Windows system against threats</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. Enable Windows Defender Advanced Threat Protection</h2>
+            <p>Windows Defender is your first line of defense against malware:</p>
+            <ol>
+              <li>Open Windows Security (Windows key + I, then Update & Security > Windows Security)</li>
+              <li>Click on "Virus & threat protection"</li>
+              <li>Ensure "Real-time protection" is turned on</li>
+              <li>Under "Virus & threat protection settings", click "Manage settings"</li>
+              <li>Enable all protection measures including cloud-delivered protection and automatic sample submission</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>2. Configure Firewall Settings</h2>
+            <p>The Windows Firewall helps block unauthorized access:</p>
+            <ol>
+              <li>Open Windows Security and click on "Firewall & network protection"</li>
+              <li>Review the status of Domain, Private, and Public networks</li>
+              <li>Click on each network type to customize settings</li>
+              <li>Under "Advanced settings", review inbound and outbound rules</li>
+              <li>Block unnecessary ports and applications</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>3. Enable BitLocker Encryption</h2>
+            <p>Encrypt your drives to protect data from physical theft:</p>
+            <ol>
+              <li>Right-click on the drive you want to encrypt in File Explorer</li>
+              <li>Select "Turn on BitLocker"</li>
+              <li>Choose how to unlock your drive (password or smart card)</li>
+              <li>Save your recovery key in a secure location</li>
+              <li>Select encryption mode (new encryption mode for fixed drives, compatible mode for removable drives)</li>
+              <li>Run the compatibility check and start encryption</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>4. Configure User Account Control (UAC)</h2>
+            <p>UAC helps prevent unauthorized changes to your system:</p>
+            <ol>
+              <li>Open Control Panel and search for "User Account Control"</li>
+              <li>Click "Change User Account Control settings"</li>
+              <li>Set the slider to the second highest level (Notify me only when apps try to make changes)</li>
+              <li>Click OK and restart your computer if prompted</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>5. Set Up Windows Hello</h2>
+            <p>Replace passwords with biometric authentication:</p>
+            <ol>
+              <li>Open Settings (Windows key + I) and go to Accounts > Sign-in options</li>
+              <li>Under "Windows Hello", click "Set up" for PIN, Face, or Fingerprint</li>
+              <li>Follow the setup wizard for your chosen authentication method</li>
+              <li>Use Windows Hello as your primary sign-in method</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>6. Enable Controlled Folder Access</h2>
+            <p>Protect important files from ransomware:</p>
+            <ol>
+              <li>Open Windows Security and go to "Virus & threat protection"</li>
+              <li>Click "Manage settings" under "Ransomware protection"</li>
+              <li>Turn on "Controlled folder access"</li>
+              <li>Add folders you want to protect by clicking "Add an allowed app"</li>
+              <li>Review blocked apps in the "Protected folders" section</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="system-optimization-tips.html" class="nav-btn">← Previous Tutorial: System Optimization Tips</a>
+          <a href="powershell-basics.html" class="nav-btn next">Next Tutorial: PowerShell Basics →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

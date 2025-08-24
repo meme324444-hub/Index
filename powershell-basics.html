@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerShell Basics - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../windows.html" class="back-btn">← Back to Windows Tutorials</a>
+      <h1>PowerShell Basics</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty beginner">Beginner</span>
+            <span class="time">1 hour</span>
+          </div>
+          <p class="tutorial-description">Introduction to PowerShell scripting</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. Getting Started with PowerShell</h2>
+            <p>PowerShell is a powerful command-line shell and scripting language:</p>
+            <ol>
+              <li>Press Windows key + X and select "Windows PowerShell" or "Windows PowerShell (Admin)"</li>
+              <li>Alternatively, search for "PowerShell" in the Start menu</li>
+              <li>The PowerShell prompt looks like "PS C:\>"</li>
+              <li>Type "Get-Command" to see available commands</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>2. Basic Commands (Cmdlets)</h2>
+            <p>PowerShell uses verb-noun command structure:</p>
+            <ul>
+              <li><strong>Get-ChildItem</strong> - List files and folders (alias: ls, dir)</li>
+              <li><strong>Get-Process</strong> - List running processes</li>
+              <li><strong>Get-Service</strong> - List system services</li>
+              <li><strong>Get-Help</strong> - Get help for commands</li>
+              <li><strong>Get-Command</strong> - List all available commands</li>
+            </ul>
+            <p>Example: <code>Get-ChildItem C:\Users</code> lists all user folders</p>
+          </div>
+
+          <div class="step">
+            <h2>3. Working with Files and Folders</h2>
+            <p>Common file and folder operations:</p>
+            <ul>
+              <li><strong>New-Item</strong> - Create new files or folders</li>
+              <li><strong>Copy-Item</strong> - Copy files or folders</li>
+              <li><strong>Move-Item</strong> - Move files or folders</li>
+              <li><strong>Remove-Item</strong> - Delete files or folders</li>
+              <li><strong>Rename-Item</strong> - Rename files or folders</li>
+            </ul>
+            <p>Example: <code>New-Item -ItemType Directory -Name "MyFolder"</code> creates a new folder</p>
+          </div>
+
+          <div class="step">
+            <h2>4. Variables and Data Types</h2>
+            <p>Store and manipulate data in PowerShell:</p>
+            <ul>
+              <li>Variables start with $ (e.g., $name = "John")</li>
+              <li>Strings: <code>$message = "Hello World"</code></li>
+              <li>Numbers: <code>$number = 42</code></li>
+              <li>Arrays: <code>$items = @("apple", "banana", "orange")</code></li>
+              <li>Objects: <code>$process = Get-Process</code></li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>5. Pipelines and Filtering</h2>
+            <p>Pass output from one command to another:</p>
+            <ul>
+              <li>Use | to pipe output between commands</li>
+              <li>Use Where-Object to filter results</li>
+              <li>Use Select-Object to choose specific properties</li>
+            </ul>
+            <p>Examples:</p>
+            <ul>
+              <li><code>Get-Process | Where-Object {$_.CPU -gt 100}</code> - Processes using >100ms CPU</li>
+              <li><code>Get-Service | Select-Object Name, Status</code> - Show only name and status</li>
+              <li><code>Get-ChildItem | Sort-Object Length -Descending | Select-Object -First 5</code> - 5 largest files</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>6. Writing Simple Scripts</h2>
+            <p>Create reusable PowerShell scripts:</p>
+            <ol>
+              <li>Create a new text file with .ps1 extension (e.g., "myscript.ps1")</li>
+              <li>Write PowerShell commands in the file</li>
+              <li>Run the script by typing its path in PowerShell</li>
+            </ol>
+            <p>Example script:</p>
+            <pre>
+# This is a comment
+$name = Read-Host "Enter your name"
+Write-Host "Hello, $name!"
+Get-Date  # Show current date and time
+            </pre>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="windows-security-configuration.html" class="nav-btn">← Previous Tutorial: Windows Security Configuration</a>
+          <a href="windows-networking-setup.html" class="nav-btn next">Next Tutorial: Windows Networking Setup →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

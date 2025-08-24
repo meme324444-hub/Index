@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Configuration - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../linux.html" class="back-btn">← Back to Linux Tutorials</a>
+      <h1>Network Configuration</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty advanced">Advanced</span>
+            <span class="time">1.5 hours</span>
+          </div>
+          <p class="tutorial-description">Set up and troubleshoot network connections</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. Network Interface Configuration</h2>
+            <p>View and configure network interfaces:</p>
+            <ul>
+              <li><strong>ip addr</strong> - Show network interfaces and IP addresses</li>
+              <li><strong>ip link</strong> - Show network interface status</li>
+              <li><strong>ip link set [interface] up/down</strong> - Enable/disable interface</li>
+              <li><strong>nmtui</strong> - Text-based network configuration tool</li>
+              <li><strong>nmcli</strong> - Command-line network manager interface</li>
+            </ul>
+            <p>Configuration files (Debian/Ubuntu): <code>/etc/network/interfaces</code></p>
+            <p>Configuration files (Red Hat/CentOS): <code>/etc/sysconfig/network-scripts/ifcfg-[interface]</code></p>
+          </div>
+
+          <div class="step">
+            <h2>2. Setting Static IP Addresses</h2>
+            <p>Configure static IP addressing:</p>
+            <p>For Debian/Ubuntu in <code>/etc/network/interfaces</code>:</p>
+            <pre>
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    dns-nameservers 8.8.8.8 8.8.4.4
+            </pre>
+            <p>For NetworkManager using nmcli:</p>
+            <pre>
+nmcli con mod "Wired connection 1" ipv4.addresses 192.168.1.100/24
+nmcli con mod "Wired connection 1" ipv4.gateway 192.168.1.1
+nmcli con mod "Wired connection 1" ipv4.dns "8.8.8.8,8.8.4.4"
+nmcli con mod "Wired connection 1" ipv4.method manual
+nmcli con up "Wired connection 1"
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>3. DNS Configuration</h2>
+            <p>Manage DNS resolution settings:</p>
+            <ul>
+              <li><strong>/etc/resolv.conf</strong> - Main DNS configuration file</li>
+              <li><strong>/etc/hosts</strong> - Local hostname resolution</li>
+              <li><strong>systemd-resolve --status</strong> - Show DNS resolver status</li>
+            </ul>
+            <p>Example /etc/resolv.conf:</p>
+            <pre>
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+search example.com
+            </pre>
+            <p>To configure DNS with NetworkManager:</p>
+            <pre>
+nmcli con mod "Wired connection 1" ipv4.dns "8.8.8.8,1.1.1.1"
+nmcli con mod "Wired connection 1" ipv4.dns-search "example.com"
+nmcli con up "Wired connection 1"
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>4. Firewall Configuration</h2>
+            <p>Control network traffic with firewalls:</p>
+            <p><strong>UFW (Uncomplicated Firewall)</strong>:</p>
+            <ul>
+              <li><strong>ufw enable</strong> - Enable the firewall</li>
+              <li><strong>ufw disable</strong> - Disable the firewall</li>
+              <li><strong>ufw status</strong> - Show firewall status</li>
+              <li><strong>ufw allow [port]</strong> - Allow traffic on a port</li>
+              <li><strong>ufw deny [port]</strong> - Deny traffic on a port</li>
+              <li><strong>ufw allow from [IP]</strong> - Allow traffic from specific IP</li>
+            </ul>
+            <p><strong>iptables</strong> (advanced):</p>
+            <ul>
+              <li><strong>iptables -L</strong> - List current rules</li>
+              <li><strong>iptables -A INPUT -p tcp --dport 22 -j ACCEPT</strong> - Allow SSH</li>
+              <li><strong>iptables -A INPUT -j DROP</strong> - Drop all other traffic</li>
+              <li><strong>iptables-save > /etc/iptables/rules.v4</strong> - Save rules</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>5. Network Troubleshooting</h2>
+            <p>Diagnose and resolve network issues:</p>
+            <ul>
+              <li><strong>ping [host]</strong> - Test connectivity to a host</li>
+              <li><strong>traceroute [host]</strong> - Show network path to a host</li>
+              <li><strong>nslookup [domain]</strong> - Query DNS for domain information</li>
+              <li><strong>dig [domain]</strong> - Detailed DNS query tool</li>
+              <li><strong>netstat -tuln</strong> - Show listening ports</li>
+              <li><strong>ss -tuln</strong> - Modern replacement for netstat</li>
+              <li><strong>tcpdump</strong> - Capture and analyze network traffic</li>
+            </ul>
+            <p>Check network service status:</p>
+            <pre>
+systemctl status networking
+systemctl status NetworkManager
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>6. Advanced Networking</h2>
+            <p>Configure advanced network features:</p>
+            <ul>
+              <li><strong>Bonding</strong> - Combine multiple network interfaces for redundancy or performance</li>
+              <li><strong>Bridging</strong> - Connect multiple network segments</li>
+              <li><strong>VLANs</strong> - Create virtual LANs</li>
+              <li><strong>VPN Configuration</strong> - Set up OpenVPN or WireGuard</li>
+            </ul>
+            <p>Example VLAN configuration with NetworkManager:</p>
+            <pre>
+nmcli con add type vlan con-name vlan10 ifname vlan10 vlan.parent eth0 vlan.id 10
+nmcli con mod vlan10 ipv4.addresses 192.168.10.100/24
+nmcli con mod vlan10 ipv4.method manual
+nmcli con up vlan10
+            </pre>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="shell-scripting.html" class="nav-btn">← Previous Tutorial: Shell Scripting</a>
+          <a href="security-hardening.html" class="nav-btn next">Next Tutorial: Security Hardening →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

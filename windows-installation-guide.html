@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Installation Guide - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../windows.html" class="back-btn">← Back to Windows Tutorials</a>
+      <h1>Windows Installation Guide</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty beginner">Beginner</span>
+            <span class="time">2 hours</span>
+          </div>
+          <p class="tutorial-description">Step-by-step guide to installing Windows 10/11</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>Step 1: Prepare Installation Media</h2>
+            <p>Before installing Windows, you'll need to create bootable installation media. You can use a USB flash drive (8GB or larger) or a DVD.</p>
+            <ol>
+              <li>Download the Windows 10/11 installation media from Microsoft's official website</li>
+              <li>Use the Media Creation Tool to create bootable media</li>
+              <li>Follow the wizard to create your installation media</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>Step 2: Backup Your Data</h2>
+            <p>If you're upgrading from an existing Windows installation, it's crucial to backup your important data:</p>
+            <ul>
+              <li>Personal documents, photos, and videos</li>
+              <li>Browser bookmarks and passwords</li>
+              <li>Email client data and settings</li>
+              <li>Installed software licenses and product keys</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>Step 3: BIOS/UEFI Settings</h2>
+            <p>Before starting the installation, you may need to adjust your system's BIOS/UEFI settings:</p>
+            <ol>
+              <li>Restart your computer and enter BIOS/UEFI setup (usually by pressing F2, F12, DEL, or ESC during boot)</li>
+              <li>Set the boot order to prioritize your installation media</li>
+              <li>If installing Windows 10/11, ensure UEFI mode is enabled</li>
+              <li>Disable Secure Boot if you encounter compatibility issues</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>Step 4: Begin Installation</h2>
+            <p>With your installation media ready and BIOS configured:</p>
+            <ol>
+              <li>Insert the installation media and restart your computer</li>
+              <li>Boot from the installation media</li>
+              <li>Select your language preferences and click "Next"</li>
+              <li>Click "Install Now"</li>
+              <li>Enter your product key if you have one, or select "I don't have a product key" to proceed</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>Step 5: Partition and Install</h2>
+            <p>During the installation process:</p>
+            <ol>
+              <li>Select the installation type (Custom or Upgrade)</li>
+              <li>Choose the drive where you want to install Windows</li>
+              <li>If necessary, delete existing partitions to create unallocated space</li>
+              <li>Click "Next" to begin the installation</li>
+              <li>Wait for Windows to copy files and complete the installation (this may take 30-60 minutes)</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>Step 6: Initial Setup</h2>
+            <p>After installation completes, you'll go through the initial setup:</p>
+            <ol>
+              <li>Select your region and keyboard layout</li>
+              <li>Connect to a Wi-Fi network if available</li>
+              <li>Sign in with your Microsoft account or create a local account</li>
+              <li>Set up security features like Windows Hello or PIN</li>
+              <li>Configure privacy settings according to your preferences</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="../windows.html" class="nav-btn">← Back to Windows Tutorials</a>
+          <a href="system-optimization-tips.html" class="nav-btn next">Next Tutorial: System Optimization Tips →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

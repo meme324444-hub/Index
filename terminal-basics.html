@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Basics - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../linux.html" class="back-btn">← Back to Linux Tutorials</a>
+      <h1>Terminal Basics</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty beginner">Beginner</span>
+            <span class="time">1 hour</span>
+          </div>
+          <p class="tutorial-description">Essential command-line skills for Linux users</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. Opening the Terminal</h2>
+            <p>Access the command-line interface:</p>
+            <ul>
+              <li><strong>Ubuntu/GNOME</strong>: Ctrl + Alt + T</li>
+              <li><strong>KDE</strong>: Ctrl + Alt + F1 or search for "Konsole"</li>
+              <li><strong>XFCE</strong>: Search for "Terminal" in the applications menu</li>
+              <li><strong>Command line search</strong>: Press the Super/Windows key and type "terminal"</li>
+            </ul>
+            <p>The terminal prompt typically looks like: <code>username@computer:~$</code></p>
+          </div>
+
+          <div class="step">
+            <h2>2. Basic Navigation Commands</h2>
+            <p>Move around the file system:</p>
+            <ul>
+              <li><strong>pwd</strong> - Print working directory (show current location)</li>
+              <li><strong>ls</strong> - List files and directories</li>
+              <li><strong>ls -l</strong> - List with detailed information</li>
+              <li><strong>ls -a</strong> - List all files (including hidden ones)</li>
+              <li><strong>cd [directory]</strong> - Change directory</li>
+              <li><strong>cd ..</strong> - Go up one directory level</li>
+              <li><strong>cd ~</strong> - Go to home directory</li>
+              <li><strong>cd /</strong> - Go to root directory</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>3. File and Directory Operations</h2>
+            <p>Create, copy, move, and delete files:</p>
+            <ul>
+              <li><strong>mkdir [name]</strong> - Create a new directory</li>
+              <li><strong>touch [filename]</strong> - Create an empty file</li>
+              <li><strong>cp [source] [destination]</strong> - Copy files or directories</li>
+              <li><strong>cp -r [source] [destination]</strong> - Copy directories recursively</li>
+              <li><strong>mv [source] [destination]</strong> - Move or rename files/directories</li>
+              <li><strong>rm [filename]</strong> - Remove/delete files</li>
+              <li><strong>rm -r [directory]</strong> - Remove directories recursively</li>
+              <li><strong>rmdir [directory]</strong> - Remove empty directories</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>4. Viewing and Editing Files</h2>
+            <p>View and modify file contents:</p>
+            <ul>
+              <li><strong>cat [filename]</strong> - Display entire file contents</li>
+              <li><strong>less [filename]</strong> - View file one page at a time (q to quit)</li>
+              <li><strong>head [filename]</strong> - View first 10 lines of file</li>
+              <li><strong>tail [filename]</strong> - View last 10 lines of file</li>
+              <li><strong>nano [filename]</strong> - Simple text editor</li>
+              <li><strong>vim [filename]</strong> - Advanced text editor</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>5. Useful Command Options and Shortcuts</h2>
+            <p>Enhance your command-line experience:</p>
+            <ul>
+              <li><strong>Tab completion</strong> - Press Tab to auto-complete commands and filenames</li>
+              <li><strong>Up/Down arrows</strong> - Navigate command history</li>
+              <li><strong>Ctrl + C</strong> - Cancel/terminate running commands</li>
+              <li><strong>Ctrl + L</strong> - Clear the terminal screen</li>
+              <li><strong>man [command]</strong> - Display manual for a command</li>
+              <li><strong>--help</strong> - Show help information for most commands</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h2>6. File Permissions and Ownership</h2>
+            <p>Control access to files and directories:</p>
+            <ul>
+              <li><strong>ls -l</strong> - View file permissions</li>
+              <li><strong>chmod [permissions] [file]</strong> - Change file permissions</li>
+              <li><strong>chown [user:group] [file]</strong> - Change file ownership</li>
+              <li><strong>sudo [command]</strong> - Execute commands with administrator privileges</li>
+            </ul>
+            <p>Permission format: r (read), w (write), x (execute) for owner, group, and others</p>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="linux-installation-guide.html" class="nav-btn">← Previous Tutorial: Linux Installation Guide</a>
+          <a href="system-administration.html" class="nav-btn next">Next Tutorial: System Administration →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

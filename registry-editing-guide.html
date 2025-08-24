@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registry Editing Guide - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../windows.html" class="back-btn">← Back to Windows Tutorials</a>
+      <h1>Registry Editing Guide</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty advanced">Advanced</span>
+            <span class="time">2 hours</span>
+          </div>
+          <p class="tutorial-description">Safely modify the Windows registry</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. Understanding the Windows Registry</h2>
+            <p>The Windows Registry is a hierarchical database that stores configuration settings:</p>
+            <ul>
+              <li><strong>HKEY_CLASSES_ROOT (HKCR)</strong> - File associations and COM class registration</li>
+              <li><strong>HKEY_CURRENT_USER (HKCU)</strong> - User-specific settings</li>
+              <li><strong>HKEY_LOCAL_MACHINE (HKLM)</strong> - System-wide settings</li>
+              <li><strong>HKEY_USERS (HKU)</strong> - All user profiles</li>
+              <li><strong>HKEY_CURRENT_CONFIG (HKCC)</strong> - Hardware profile for current configuration</li>
+            </ul>
+            <p>Warning: Incorrect registry edits can cause system instability or prevent Windows from starting.</p>
+          </div>
+
+          <div class="step">
+            <h2>2. Opening and Navigating the Registry Editor</h2>
+            <p>Access the Registry Editor safely:</p>
+            <ol>
+              <li>Press Windows key + R to open the Run dialog</li>
+              <li>Type "regedit" and press Enter</li>
+              <li>If prompted by User Account Control, click "Yes"</li>
+              <li>Use the left pane to navigate the registry hierarchy</li>
+              <li>Double-click keys in the right pane to view or edit their values</li>
+            </ol>
+            <p>Tip: Press Ctrl + F to search for specific keys or values</p>
+          </div>
+
+          <div class="step">
+            <h2>3. Backing Up the Registry</h2>
+            <p>Always create backups before making changes:</p>
+            <ol>
+              <li>In Registry Editor, click "File" > "Export"</li>
+              <li>Choose "All" to export the entire registry</li>
+              <li>Select a location to save the backup file</li>
+              <li>Give the file a descriptive name (e.g., "Registry_Backup_2023-01-01")</li>
+              <li>Click "Save"</li>
+            </ol>
+            <p>You can also create a system restore point before making registry changes.</p>
+          </div>
+
+          <div class="step">
+            <h2>4. Common Registry Value Types</h2>
+            <p>Understanding different value types:</p>
+            <ul>
+              <li><strong>REG_SZ</strong> - Text string value</li>
+              <li><strong>REG_DWORD</strong> - 32-bit number value</li>
+              <li><strong>REG_QWORD</strong> - 64-bit number value</li>
+              <li><strong>REG_BINARY</strong> - Binary data value</li>
+              <li><strong>REG_MULTI_SZ</strong> - Multiple text strings value</li>
+            </ul>
+            <p>To modify a value, double-click it and enter the new data in the appropriate format.</p>
+          </div>
+
+          <div class="step">
+            <h2>5. Creating and Modifying Registry Keys</h2>
+            <p>Add new keys and values:</p>
+            <ol>
+              <li>Right-click on a key in the left pane</li>
+              <li>Select "New" to create a new key or value</li>
+              <li>Choose the appropriate value type (String, DWORD, etc.)</li>
+              <li>Enter a name for the new value</li>
+              <li>Double-click the value to set its data</li>
+            </ol>
+            <p>To delete a key or value, right-click it and select "Delete" (use with extreme caution).</p>
+          </div>
+
+          <div class="step">
+            <h2>6. Useful Registry Tweaks</h2>
+            <p>Common registry modifications (always backup first):</p>
+            <ul>
+              <li><strong>Add "Open with Notepad" to right-click context menu</strong> - Add key at HKEY_CLASSES_ROOT\*\shell\Open with Notepad\command with value "notepad.exe %1"</li>
+              <li><strong>Disable Windows Error Reporting</strong> - Navigate to HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting and set "Disabled" DWORD to 1</li>
+              <li><strong>Show file extensions</strong> - Navigate to HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced and set "HideFileExt" DWORD to 0</li>
+              <li><strong>Increase menu show delay</strong> - Navigate to HKEY_CURRENT_USER\Control Panel\Desktop and modify "MenuShowDelay" value</li>
+            </ul>
+            <p>Always research registry tweaks thoroughly before applying them.</p>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="windows-networking-setup.html" class="nav-btn">← Previous Tutorial: Windows Networking Setup</a>
+          <a href="../windows.html" class="nav-btn next">Back to Windows Tutorials →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

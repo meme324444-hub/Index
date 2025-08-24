@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Networking Setup - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../windows.html" class="back-btn">← Back to Windows Tutorials</a>
+      <h1>Windows Networking Setup</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty intermediate">Intermediate</span>
+            <span class="time">1 hour</span>
+          </div>
+          <p class="tutorial-description">Configure network settings and troubleshoot issues</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. Network Adapter Configuration</h2>
+            <p>View and configure your network adapters:</p>
+            <ol>
+              <li>Press Windows key + X and select "Network Connections"</li>
+              <li>Alternatively, open Control Panel > Network and Internet > Network Connections</li>
+              <li>Right-click on your network adapter and select "Properties"</li>
+              <li>Double-click on "Internet Protocol Version 4 (TCP/IPv4)" to configure IP settings</li>
+            </ol>
+            <p>For automatic configuration, select "Obtain an IP address automatically"</p>
+          </div>
+
+          <div class="step">
+            <h2>2. Setting Up Wi-Fi Connections</h2>
+            <p>Connect to wireless networks:</p>
+            <ol>
+              <li>Click the network icon in the system tray</li>
+              <li>Select your Wi-Fi network from the list</li>
+              <li>Enter the network password when prompted</li>
+              <li>Click "Connect" and wait for the connection to establish</li>
+            </ol>
+            <p>To manage saved networks: Settings > Network & Internet > Wi-Fi > Manage known networks</p>
+          </div>
+
+          <div class="step">
+            <h2>3. Configuring IP Settings</h2>
+            <p>Manually configure IP addresses when needed:</p>
+            <ol>
+              <li>Open Network Connections as described above</li>
+              <li>Right-click your adapter > Properties > Internet Protocol Version 4</li>
+              <li>Select "Use the following IP address"</li>
+              <li>Enter IP address, Subnet mask, and Default gateway</li>
+              <li>Enter DNS server addresses (e.g., 8.8.8.8 and 8.8.4.4 for Google DNS)</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h2>4. Network Sharing and HomeGroup</h2>
+            <p>Share files and printers across your network:</p>
+            <ol>
+              <li>Open Control Panel > Network and Internet > Network and Sharing Center</li>
+              <li>Click "Change advanced sharing settings"</li>
+              <li>Turn on network discovery and file/printer sharing for your network profile</li>
+              <li>To share a folder, right-click it > Properties > Sharing tab > Advanced Sharing</li>
+            </ol>
+            <p>Note: HomeGroup is deprecated in Windows 10/11; use "Share" button in File Explorer instead</p>
+          </div>
+
+          <div class="step">
+            <h2>5. Troubleshooting Network Issues</h2>
+            <p>Common network troubleshooting steps:</p>
+            <ul>
+              <li><strong>ipconfig</strong> - Display IP configuration</li>
+              <li><strong>ipconfig /release</strong> and <strong>ipconfig /renew</strong> - Release and renew IP address</li>
+              <li><strong>ping [address]</strong> - Test connectivity to a specific address</li>
+              <li><strong>nslookup [domain]</strong> - Resolve domain names to IP addresses</li>
+              <li><strong>netstat</strong> - Display active network connections</li>
+            </ul>
+            <p>Windows also has a built-in Network Troubleshooter: Settings > Network & Internet > Status > Network troubleshooter</p>
+          </div>
+
+          <div class="step">
+            <h2>6. Setting Up a VPN Connection</h2>
+            <p>Connect to virtual private networks:</p>
+            <ol>
+              <li>Open Settings > Network & Internet > VPN</li>
+              <li>Click "Add a VPN connection"</li>
+              <li>Select VPN provider (Windows (built-in) for most cases)</li>
+              <li>Enter connection name, server name/address, and VPN type</li>
+              <li>Enter username and password (or leave blank to enter each time)</li>
+              <li>Click "Save" and then "Connect" to establish the VPN</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="powershell-basics.html" class="nav-btn">← Previous Tutorial: PowerShell Basics</a>
+          <a href="registry-editing-guide.html" class="nav-btn next">Next Tutorial: Registry Editing Guide →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="back-btn">← Back to Home</a>
+      <h1>Register for Pro Tutorials Hub</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-form">
+      <div id="errorMessage" class="error-message" style="display: none;"></div>
+      
+      <form id="registerForm" class="register-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required>
+        </div>
+        
+        <button type="submit" class="auth-btn">Register</button>
+      </form>
+      
+      <div class="auth-links">
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const errorMessage = document.getElementById('errorMessage');
+      
+      // Hide any previous error message
+      errorMessage.style.display = 'none';
+      
+      // Validation
+      if (password !== confirmPassword) {
+        errorMessage.textContent = 'Passwords do not match';
+        errorMessage.style.display = 'block';
+        return;
+      }
+      
+      if (password.length < 6) {
+        errorMessage.textContent = 'Password must be at least 6 characters';
+        errorMessage.style.display = 'block';
+        return;
+      }
+      
+      // Get existing users from localStorage
+      const users = JSON.parse(localStorage.getItem('tutorialUsers') || '{}');
+      
+      // Check if username or email already exists
+      if (users[username]) {
+        errorMessage.textContent = 'Username already exists';
+        errorMessage.style.display = 'block';
+        return;
+      }
+      
+      // Check if email already exists
+      for (const user in users) {
+        if (users[user].email === email) {
+          errorMessage.textContent = 'Email already registered';
+          errorMessage.style.display = 'block';
+          return;
+        }
+      }
+      
+      // Create new user
+      users[username] = {
+        email: email,
+        password: password
+      };
+      
+      // Save users to localStorage
+      localStorage.setItem('tutorialUsers', JSON.stringify(users));
+      
+      // Automatically log in the user
+      const userData = {
+        username: username,
+        email: email
+      };
+      localStorage.setItem('tutorialUser', JSON.stringify(userData));
+      
+      // Redirect to homepage
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

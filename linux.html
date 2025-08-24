@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Tutorials - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="back-btn">← Back to Home</a>
+      <h1>Linux Tutorials</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access these tutorials.</p>
+      <a href="login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialsContent" style="display: none;">
+      <div class="tutorials-grid">
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Linux Installation Guide</h3>
+          <p class="tutorial-description">Step-by-step guide to installing Ubuntu/Debian</p>
+          <div class="tutorial-meta">
+            <span class="difficulty beginner">Beginner</span>
+            <span class="time">2 hours</span>
+          </div>
+          <a href="tutorials/linux-installation-guide.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Terminal Basics</h3>
+          <p class="tutorial-description">Essential command-line skills for Linux users</p>
+          <div class="tutorial-meta">
+            <span class="difficulty beginner">Beginner</span>
+            <span class="time">1 hour</span>
+          </div>
+          <a href="tutorials/terminal-basics.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">System Administration</h3>
+          <p class="tutorial-description">User management, permissions, and system monitoring</p>
+          <div class="tutorial-meta">
+            <span class="difficulty intermediate">Intermediate</span>
+            <span class="time">2 hours</span>
+          </div>
+          <a href="tutorials/system-administration.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Shell Scripting</h3>
+          <p class="tutorial-description">Automate tasks with Bash scripts</p>
+          <div class="tutorial-meta">
+            <span class="difficulty intermediate">Intermediate</span>
+            <span class="time">1.5 hours</span>
+          </div>
+          <a href="tutorials/shell-scripting.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Network Configuration</h3>
+          <p class="tutorial-description">Set up and troubleshoot network connections</p>
+          <div class="tutorial-meta">
+            <span class="difficulty advanced">Advanced</span>
+            <span class="time">1.5 hours</span>
+          </div>
+          <a href="tutorials/network-configuration.html" class="start-btn">Start Tutorial</a>
+        </div>
+
+        <div class="tutorial-card">
+          <h3 class="tutorial-title">Security Hardening</h3>
+          <p class="tutorial-description">Secure your Linux system against threats</p>
+          <div class="tutorial-meta">
+            <span class="difficulty advanced">Advanced</span>
+            <span class="time">2 hours</span>
+          </div>
+          <a href="tutorials/security-hardening.html" class="start-btn">Start Tutorial</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialsContent = document.getElementById('tutorialsContent');
+      
+      if (user) {
+        // User is logged in, show tutorials
+        authMessage.style.display = 'none';
+        tutorialsContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialsContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

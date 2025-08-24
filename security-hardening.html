@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Hardening - Pro Tutorials Hub</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../linux.html" class="back-btn">← Back to Linux Tutorials</a>
+      <h1>Security Hardening</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authMessage" style="display: none; text-align: center; margin: 20px 0; padding: 20px; background: rgba(255, 0, 0, 0.2); border-radius: 10px; border: 1px solid rgba(255, 0, 0, 0.3);">
+      <p>You need to be logged in to access this tutorial.</p>
+      <a href="../login.html" class="auth-btn" style="display: inline-block; margin-top: 15px;">Login</a>
+      <a href="../register.html" class="auth-btn" style="display: inline-block; margin-top: 15px; margin-left: 10px;">Register</a>
+    </div>
+    
+    <div id="tutorialContent" style="display: none;">
+      <div class="tutorial-content">
+        <div class="tutorial-header">
+          <div class="tutorial-meta">
+            <span class="difficulty advanced">Advanced</span>
+            <span class="time">2 hours</span>
+          </div>
+          <p class="tutorial-description">Secure your Linux system against threats</p>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="step">
+            <h2>1. System Updates and Patching</h2>
+            <p>Keep your system secure with regular updates:</p>
+            <p>For Debian/Ubuntu systems:</p>
+            <pre>
+sudo apt update
+sudo apt upgrade
+sudo apt dist-upgrade
+            </pre>
+            <p>For Red Hat/CentOS systems:</p>
+            <pre>
+sudo yum update
+# or for newer versions:
+sudo dnf upgrade
+            </pre>
+            <p>Enable automatic security updates:</p>
+            <pre>
+sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>2. User Account Security</h2>
+            <p>Secure user accounts and authentication:</p>
+            <ul>
+              <li>Disable unused accounts: <code>sudo usermod -L [username]</code></li>
+              <li>Set strong passwords with mixed case, numbers, and symbols</li>
+              <li>Implement password policies in <code>/etc/security/pwquality.conf</code></li>
+              <li>Use SSH keys instead of passwords for remote access</li>
+              <li>Set account lockout policies in <code>/etc/pam.d/common-auth</code></li>
+            </ul>
+            <p>Generate SSH keys:</p>
+            <pre>
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+# Copy public key to remote server:
+ssh-copy-id user@server
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>3. Firewall Configuration</h2>
+            <p>Control network access with firewalls:</p>
+            <p>Enable and configure UFW:</p>
+            <pre>
+sudo ufw enable
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow ssh
+sudo ufw allow www
+sudo ufw status verbose
+            </pre>
+            <p>For servers, only allow necessary ports:</p>
+            <pre>
+# Web server
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# SSH (change default port from 22 to something else)
+sudo ufw allow 2222/tcp
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>4. SSH Security</h2>
+            <p>Secure remote access:</p>
+            <p>Configure SSH in <code>/etc/ssh/sshd_config</code>:</p>
+            <pre>
+Port 2222
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AllowUsers [specific_user]
+MaxAuthTries 3
+ClientAliveInterval 300
+ClientAliveCountMax 2
+            </pre>
+            <p>Restart SSH after changes:</p>
+            <pre>
+sudo systemctl restart sshd
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>5. File System Security</h2>
+            <p>Protect files and directories:</p>
+            <ul>
+              <li>Set appropriate permissions: <code>chmod 700 /directory</code></li>
+              <li>Secure sensitive files: <code>chmod 600 /file</code></li>
+              <li>Use chattr to set immutable attributes: <code>chattr +i /file</code></li>
+              <li>Monitor critical system files with integrity checking tools like AIDE or Tripwire</li>
+            </ul>
+            <p>Example for securing the root home directory:</p>
+            <pre>
+chmod 700 /root
+chown root:root /root
+            </pre>
+          </div>
+
+          <div class="step">
+            <h2>6. Intrusion Detection and Monitoring</h2>
+            <p>Detect and respond to security threats:</p>
+            <ul>
+              <li>Install and configure fail2ban to block brute force attacks</li>
+              <li>Monitor system logs in <code>/var/log/</code></li>
+              <li>Use auditd for detailed system auditing</li>
+              <li>Set up remote logging to prevent log tampering</li>
+            </ul>
+            <p>Install fail2ban:</p>
+            <pre>
+sudo apt install fail2ban
+sudo systemctl enable fail2ban
+sudo systemctl start fail2ban
+            </pre>
+            <p>Configure fail2ban in <code>/etc/fail2ban/jail.local</code>:</p>
+            <pre>
+[sshd]
+enabled = true
+port = 2222
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 3
+bantime = 3600
+            </pre>
+          </div>
+        </div>
+
+        <div class="tutorial-navigation">
+          <a href="network-configuration.html" class="nav-btn">← Previous Tutorial: Network Configuration</a>
+          <a href="../linux.html" class="nav-btn next">Back to Linux Tutorials →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('tutorialUser');
+      const authMessage = document.getElementById('authMessage');
+      const tutorialContent = document.getElementById('tutorialContent');
+      
+      if (user) {
+        // User is logged in, show tutorial
+        authMessage.style.display = 'none';
+        tutorialContent.style.display = 'block';
+      } else {
+        // User is not logged in, show auth message
+        authMessage.style.display = 'block';
+        tutorialContent.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
